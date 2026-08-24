@@ -1,0 +1,63 @@
+{% extends "wms/layout.html" %}
+{% block title %}Dashboard – Kleines WMS{% endblock %}
+{% block content %}
+  <h1>Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-value">{{ product_count }}</div>
+      <div class="card-label">Artikel</div>
+    </div>
+    <div class="card">
+      <div class="card-value">{{ location_count }}</div>
+      <div class="card-label">Lagerplätze</div>
+    </div>
+    <div class="card">
+      <div class="card-value">{{ low_stock|length }}</div>
+      <div class="card-label">Unter Mindestbestand</div>
+    </div>
+  </div>
+
+  <h2>Unter Mindestbestand</h2>
+  {% if low_stock %}
+    <table>
+      <thead>
+        <tr><th>SKU</th><th>Artikel</th><th>Bestand</th><th>Mindestbestand</th></tr>
+      </thead>
+      <tbody>
+        {% for p in low_stock %}
+          <tr class="warn">
+            <td>{{ p.sku }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.total_quantity }}</td>
+            <td>{{ p.min_stock }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Alle Artikel haben ausreichend Bestand.</p>
+  {% endif %}
+
+  <h2>Letzte Bewegungen</h2>
+  {% if recent_movements %}
+    <table>
+      <thead>
+        <tr><th>Zeitpunkt</th><th>Typ</th><th>Artikel</th><th>Lagerplatz</th><th>Menge</th></tr>
+      </thead>
+      <tbody>
+        {% for m in recent_movements %}
+          <tr>
+            <td>{{ m.created_at }}</td>
+            <td>{{ "Eingang" if m.type == "IN" else "Ausgang" }}</td>
+            <td>{{ m.sku }} – {{ m.product_name }}</td>
+            <td>{{ m.location_code }}</td>
+            <td>{{ m.quantity }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Noch keine Bewegungen erfasst.</p>
+  {% endif %}
+{% endblock %}

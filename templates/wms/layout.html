@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Kleines WMS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='wms.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">📦 Kleines WMS</a>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('products.list_products') }}">Artikel</a>
+      <a href="{{ url_for('locations.list_locations') }}">Lagerplätze</a>
+      <a href="{{ url_for('stock.overview') }}">Bestand</a>
+      <a href="{{ url_for('stock.receipt') }}">Wareneingang</a>
+      <a href="{{ url_for('stock.issue') }}">Warenausgang</a>
+      <a href="{{ url_for('stock.history') }}">Bewegungen</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="flash flash-{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

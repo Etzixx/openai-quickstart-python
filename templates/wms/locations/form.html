@@ -1,0 +1,26 @@
+{% extends "wms/layout.html" %}
+{% block title %}{{ "Lagerplatz bearbeiten" if location else "Neuer Lagerplatz" }} – Kleines WMS{% endblock %}
+{% block content %}
+  <h1>{{ "Lagerplatz bearbeiten" if location else "Neuer Lagerplatz" }}</h1>
+
+  <form method="post" class="form">
+    <label>
+      Code
+      {% if location %}
+        <input type="text" value="{{ location.code }}" disabled>
+      {% else %}
+        <input type="text" name="code" required autofocus placeholder="z. B. A-01-01">
+      {% endif %}
+    </label>
+
+    <label>
+      Beschreibung
+      <textarea name="description">{{ location.description if location else '' }}</textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="button">Speichern</button>
+      <a href="{{ url_for('locations.list_locations') }}">Abbrechen</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "wms/layout.html" %}
+{% block title %}Warenausgang – Kleines WMS{% endblock %}
+{% block content %}
+  <h1>Warenausgang buchen</h1>
+
+  {% if not products or not locations %}
+    <p class="muted">
+      Bitte zuerst mindestens einen <a href="{{ url_for('products.create') }}">Artikel</a>
+      und einen <a href="{{ url_for('locations.create') }}">Lagerplatz</a> anlegen.
+    </p>
+  {% else %}
+    <form method="post" class="form">
+      <label>
+        Artikel
+        <select name="product_id" required>
+          <option value="">– bitte wählen –</option>
+          {% for p in products %}
+            <option value="{{ p.id }}">{{ p.sku }} – {{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        Lagerplatz
+        <select name="location_id" required>
+          <option value="">– bitte wählen –</option>
+          {% for l in locations %}
+            <option value="{{ l.id }}">{{ l.code }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        Menge
+        <input type="number" name="quantity" min="1" required>
+      </label>
+
+      <label>
+        Notiz (optional)
+        <input type="text" name="note">
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="button">Warenausgang buchen</button>
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}

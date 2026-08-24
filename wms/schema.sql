@@ -1,0 +1,37 @@
+DROP TABLE IF EXISTS movement;
+DROP TABLE IF EXISTS stock;
+DROP TABLE IF EXISTS location;
+DROP TABLE IF EXISTS product;
+
+CREATE TABLE product (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sku TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT,
+    min_stock INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE location (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT UNIQUE NOT NULL,
+    description TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE stock (
+    product_id INTEGER NOT NULL REFERENCES product(id) ON DELETE CASCADE,
+    location_id INTEGER NOT NULL REFERENCES location(id) ON DELETE CASCADE,
+    quantity INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (product_id, location_id)
+);
+
+CREATE TABLE movement (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER NOT NULL REFERENCES product(id),
+    location_id INTEGER NOT NULL REFERENCES location(id),
+    type TEXT NOT NULL CHECK(type IN ('IN', 'OUT')),
+    quantity INTEGER NOT NULL,
+    note TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
