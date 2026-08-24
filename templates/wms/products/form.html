@@ -1,0 +1,36 @@
+{% extends "wms/layout.html" %}
+{% block title %}{{ "Artikel bearbeiten" if product else "Neuer Artikel" }} – Kleines WMS{% endblock %}
+{% block content %}
+  <h1>{{ "Artikel bearbeiten" if product else "Neuer Artikel" }}</h1>
+
+  <form method="post" class="form">
+    <label>
+      SKU
+      {% if product %}
+        <input type="text" value="{{ product.sku }}" disabled>
+      {% else %}
+        <input type="text" name="sku" required autofocus>
+      {% endif %}
+    </label>
+
+    <label>
+      Name
+      <input type="text" name="name" value="{{ product.name if product else '' }}" required {{ '' if product else 'autofocus' }}>
+    </label>
+
+    <label>
+      Beschreibung
+      <textarea name="description">{{ product.description if product else '' }}</textarea>
+    </label>
+
+    <label>
+      Mindestbestand
+      <input type="number" name="min_stock" min="0" value="{{ product.min_stock if product else 0 }}">
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="button">Speichern</button>
+      <a href="{{ url_for('products.list_products') }}">Abbrechen</a>
+    </div>
+  </form>
+{% endblock %}

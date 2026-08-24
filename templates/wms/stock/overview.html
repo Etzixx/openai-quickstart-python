@@ -1,0 +1,25 @@
+{% extends "wms/layout.html" %}
+{% block title %}Bestand – Kleines WMS{% endblock %}
+{% block content %}
+  <h1>Bestandsübersicht</h1>
+
+  {% if rows %}
+    <table>
+      <thead>
+        <tr><th>SKU</th><th>Artikel</th><th>Lagerplatz</th><th>Menge</th></tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr class="{{ 'warn' if r.quantity < r.min_stock else '' }}">
+            <td>{{ r.sku }}</td>
+            <td>{{ r.name }}</td>
+            <td>{{ r.location_code }}</td>
+            <td>{{ r.quantity }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Es ist noch kein Bestand gebucht. Buche einen <a href="{{ url_for('stock.receipt') }}">Wareneingang</a>.</p>
+  {% endif %}
+{% endblock %}

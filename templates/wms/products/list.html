@@ -1,0 +1,36 @@
+{% extends "wms/layout.html" %}
+{% block title %}Artikel – Kleines WMS{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <h1>Artikel</h1>
+    <a class="button" href="{{ url_for('products.create') }}">+ Neuer Artikel</a>
+  </div>
+
+  {% if products %}
+    <table>
+      <thead>
+        <tr><th>SKU</th><th>Name</th><th>Beschreibung</th><th>Bestand</th><th>Mindestbestand</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr class="{{ 'warn' if p.total_quantity < p.min_stock else '' }}">
+            <td>{{ p.sku }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.description or "" }}</td>
+            <td>{{ p.total_quantity }}</td>
+            <td>{{ p.min_stock }}</td>
+            <td class="actions">
+              <a href="{{ url_for('products.edit', product_id=p.id) }}">Bearbeiten</a>
+              <form method="post" action="{{ url_for('products.delete', product_id=p.id) }}"
+                    onsubmit="return confirm('Artikel wirklich löschen?');">
+                <button type="submit" class="link-button">Löschen</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Noch keine Artikel angelegt.</p>
+  {% endif %}
+{% endblock %}

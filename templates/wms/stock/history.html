@@ -1,0 +1,28 @@
+{% extends "wms/layout.html" %}
+{% block title %}Bewegungen – Kleines WMS{% endblock %}
+{% block content %}
+  <h1>Bewegungshistorie</h1>
+
+  {% if movements %}
+    <table>
+      <thead>
+        <tr><th>Zeitpunkt</th><th>Typ</th><th>SKU</th><th>Artikel</th><th>Lagerplatz</th><th>Menge</th><th>Notiz</th></tr>
+      </thead>
+      <tbody>
+        {% for m in movements %}
+          <tr class="{{ 'move-in' if m.type == 'IN' else 'move-out' }}">
+            <td>{{ m.created_at }}</td>
+            <td>{{ "Eingang" if m.type == "IN" else "Ausgang" }}</td>
+            <td>{{ m.sku }}</td>
+            <td>{{ m.product_name }}</td>
+            <td>{{ m.location_code }}</td>
+            <td>{{ m.quantity }}</td>
+            <td>{{ m.note or "" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Noch keine Bewegungen erfasst.</p>
+  {% endif %}
+{% endblock %}
